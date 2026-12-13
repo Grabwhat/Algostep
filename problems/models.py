@@ -9,17 +9,18 @@ User = get_user_model()
 class Problem(models.Model):
 
     class Topic(models.TextChoices):
-        ARRAYS_HASHING  = 'arrays-hashing'  ,  'Arrays & Hashing'
-        TWO_POINTERS    = 'two-pointers'    ,  'Two Pointers'
-        STACK           = 'stack'           ,  'Stack'
-        BINARY_SEARCH   = 'binary-search'   ,  'Binary Search'
-        SLIDING_WINDOW  = 'sliding-window'  ,  'Sliding Window'
-        COMPLETE_SEARCH = 'complete-search' ,  'Complete Search'
-        SIMULATION      = 'simulation'      ,  'Simulation'
-        GRAPHS          = 'graphs'          ,  'Graphs'
-        GREEDY          = 'greedy'          ,  'Greedy'
-        MATH            = 'math'            ,  'Math'
-        RECURSION       = 'recursion'       ,  'Recursion'
+        ABS_BEGINNER    = 'absolute-beginner', 'Absolute Beginner'
+        ARRAYS_HASHING  = 'arrays-hashing'   ,  'Arrays & Hashing'
+        TWO_POINTERS    = 'two-pointers'     ,  'Two Pointers'
+        STACK           = 'stack'            ,  'Stack'
+        BINARY_SEARCH   = 'binary-search'    ,  'Binary Search'
+        SLIDING_WINDOW  = 'sliding-window'   ,  'Sliding Window'
+        COMPLETE_SEARCH = 'complete-search'  ,  'Complete Search'
+        SIMULATION      = 'simulation'       ,  'Simulation'
+        GRAPHS          = 'graphs'           ,  'Graphs'
+        GREEDY          = 'greedy'           ,  'Greedy'
+        MATH            = 'math'             ,  'Math'
+        RECURSION       = 'recursion'        ,  'Recursion'
 
     class Difficulties(models.TextChoices):
         EASY =   'EASY'   , 'Easy'

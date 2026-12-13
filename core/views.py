@@ -7,12 +7,6 @@ from accounts.views import aggregate_problems
 class LandingPage(TemplateView):
     template_name = 'core/landing_page.html'
 
-    def get(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            return redirect('home')
-
-        return super().get(request, *args, **kwargs)
-
 
 class HomePage(LoginRequiredMixin, TemplateView):
     template_name = 'core/home.html'

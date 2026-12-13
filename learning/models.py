@@ -37,6 +37,9 @@ class CPTopic(models.Model):
     mini_level_req = models.PositiveIntegerField(default=1)
     user_level_req = models.PositiveIntegerField(default=1)
 
+    topic_order = models.PositiveIntegerField(default=1)
+    conceptual_topic = models.BooleanField(default=False)
+
     class Meta:
         verbose_name = 'CP Topic'
         verbose_name_plural = 'CP Topics'

@@ -85,7 +85,13 @@
                                             transition-colors hover:bg-indigo-300 hover:text-indigo-800 cursor-pointer">
                                     
                                     <h3 class="font-semibold">
-                                        Data Structure / Algorithm Prerequisites
+                                        {% if not topic.conceptual_topic %}
+                                            Data Structure / Algorithm Prerequisites
+                                            
+                                        {% else %}
+                                            Prerequisites
+
+                                        {% endif %}
                                         <i class="down fa-solid fa-angle-down ml-2" aria-hidden="true"></i>
                                         <i class="up fa-solid fa-angle-up ml-2 !hidden" aria-hidden="true"></i>
                                     </h3>
@@ -100,7 +106,7 @@
                                  class="cheat-sheet bg-sky-200 rounded-lg py-2 px-4 text-sky-700 border-2 border-sky-500
                                         transition-colors hover:bg-sky-300 hover:text-sky-800 cursor-pointer">
                                 <h3 class="font-semibold">
-                                    {% if topic.slug_name == "time-space-complexity" %}
+                                    {% if topic.conceptual_topic %}
                                         Cheat Sheet
 
                                     {% else %}
@@ -122,9 +128,9 @@
                                      class="problems bg-amber-200 border-2 border-amber-500 rounded-lg py-2 px-4 text-amber-600
                                             transition-colors hover:bg-amber-300 hover:text-amber-500 cursor-pointer">
                                     <h3 class="font-semibold">
-                                        {% if topic.slug_name == "time-space-complexity" %}
+                                        {% if topic.conceptual_topic %}
                                             Resources
-
+                                        
                                         {% else %}
                                             {{ topic.name }} Problems
 
@@ -136,8 +142,7 @@
 
                                     <div class="hidden problem-container">
                                         <div class="rounded-lg overflow-hidden mt-3">
-                                            {% if topic.slug_name != "time-space-complexity" %}
-
+                                            {% if not topic.conceptual_topic or topic.slug_name == 'cp-basics-input-output' %}
                                                 {% for problem in topic.problems.all %}
                                                     {% if forloop.counter <= 10 %}
                                                         {% if level == problem.user_level_access and mini_level >= problem.mini_level_access or level > problem.user_level_access %}
@@ -163,52 +168,15 @@
                                                     {% endif %}
                                                 {% endfor %}
 
-                                            {% else %}
-                                                <div class="flex flex-row space-x-5">
-                                                    <ul class="space-y-3 my-3">
-                                                        <li class="whitespace-nowrap"><a href="https://usaco.guide/bronze/time-comp" target="_blank" 
-                                                            rel="noopener noreferrer" 
-                                                            class="rounded-full cursor-pointer border-2 border-violet-600 bg-violet-400 py-1 px-2 font-semibold text-violet-700">
-                                                            USACO Guide
-                                                        </a></li>
+                                            {% endif %}
 
-                                                        <li class="whitespace-nowrap"><a href="https://www.codechef.com/learn/course/time-complexity" target="_blank" 
-                                                            rel="noopener noreferrer"
-                                                            class="rounded-full cursor-pointer border-2 border-orange-600 bg-orange-400 py-1 px-2 font-semibold text-orange-700">
-                                                            Codechef
-                                                        </a></li>
-
-                                                        <li class="whitespace-nowrap"><a href="https://leetcode.com/discuss/post/5750835/understanding-time-complexity-a-guide-fo-aqci/" target="_blank" 
-                                                            rel="noopener noreferrer"
-                                                            class="rounded-full cursor-pointer border-2 border-amber-600 bg-amber-400 py-1 px-2 font-semibold text-amber-700">
-                                                            LeetCode
-                                                        </a></li>
-
-                                                        <li class="whitespace-nowrap"><a href="https://www.youtube.com/watch?v=XMUe3zFhM5c" target="_blank" 
-                                                            rel="noopener noreferrer"
-                                                            class="rounded-full cursor-pointer border-2 border-cyan-600 bg-cyan-400 py-1 px-2 font-semibold text-cyan-700">
-                                                            Bro Code
-                                                        </a></li>
-
-                                                        <li class="whitespace-nowrap"><a href="https://www.datacamp.com/tutorial/space-complexity" target="_blank" 
-                                                            rel="noopener noreferrer"
-                                                            class="rounded-full cursor-pointer border-2 border-emerald-600 bg-emerald-400 py-1 px-2 font-semibold text-emerald-700">
-                                                            Data Camp (Start from "Types of Space Complexity")
-                                                        </a></li>
-                                                    </ul>
-
-                                                    <div class="border-2 border-amber-600 bg-amber-300 rounded-lg p-5 text-amber-700 text-sm">
-                                                        Understanding Time and Space Complexity is usually a skill that you pick
-                                                        up as you solve more and more problems, seeing what solutions are too slow
-                                                        and ones that pass fine. You will mostly just be looking for solutions
-                                                        that have a good enough time complexity that don't exceed the time limit (TLE).
-                                                    </div>
-                                                </div>
+                                            {% if topic.conceptual_topic %}
+                                                {% include 'learning/'|add:topic.slug_name|add:'_resource.html' %}
 
                                             {% endif %}
                                         </div>
                                         
-                                        {% if topic.slug_name != "time-space-complexity" %}
+                                        {% if not topic.conceptual_topic %}
                                             <a href="{% url 'problem-list' topic.slug_name %}"
                                             class="bg-sky-800 border-2 border-sky-600 rounded-lg py-1 px-3 text-mist-100 font-semibold
                                                     transition-colors hover:bg-sky-700 hover:text-mist-300 mt-3 block w-fit">

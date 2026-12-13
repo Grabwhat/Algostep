@@ -8,8 +8,10 @@
     "description": "Arrays and hashing are some basic data structures that help in storing and managing data effectively. An array is defined as a sequence of values that are stored adjacent to one another in memory, and therefore you can find any particular value in the array if you know its index. But it will take a long time to find out a particular value in unsorted arrays and also insertion and deletion operations in arrays will take much time since you need to do operations on all the elements of the array. On the other hand, hashing will allow you to overcome the searching operation in an array. It maps data to an index with the help of a hash function, making access to that data incredibly fast.",
     "topic_level": 1,
     "prereqs": "<span class=\"text-sky-600 font-semibold\">What a hash set is and how/when to use one.</span>\r\n\r\n<ul><li>Checks if an element is inside (membership) in <code>O(1)</code> time</li>\r\n<li>Inserting and removing is also <code>O(1)</code></li>\r\n<li>Stores unique items</li>\r\n<li><code>set()</code> in Python; <code>unordered_set<> / set<></code> in C++; <code>HashSet<></code> in Java</li></ul>\r\n\r\n<span class=\"text-sky-600 font-semibold\">What a hash map is and how/when to use one.</span>\r\n\r\n<ul><li>Lookups, insertions, and deletions in <code>O(1)</code> time</li>\r\n<li>Stores key-value pairs</li>\r\n<li>Checking membership for keys is also <code>O(1)</code></li>\r\n<li>dictionaries in Python; <code>unordered_map<> / map<></code> in C++; <code>HashMap<></code> in Java</li></ul>",
-    "mini_level_req": 1,
+    "mini_level_req": 2,
     "user_level_req": 0,
+    "topic_order": 4,
+    "conceptual_topic": false,
     "requirements": []
   }
 },
@@ -24,6 +26,8 @@
     "prereqs": "<span class=\"text-sky-600 font-semibold\">General two-pointers algorithm</span>\r\n\r\n<ul><li>(usually) start both pointers at the ends of the array/string</li>\r\n<li>They will move toward the middle of the array/string</li>\r\n<li>In some problems, you move them at the same time; in other problems, you move them at different times</li>\r\n<li>You usually move the pointers based on some condition that you decide from the problem</li>\r\n<li>Stop moving the pointers when a) <code>left == right</code> or b) <code>left > right</code></li>\r\n<li>Translating in while loop terms: a) <code>while (l < r)</code> or b) <code>while (l <= r)</code></li>\r\n<li>Choosing a) or b) depends on the problem you are solving</li></ul>",
     "mini_level_req": 1,
     "user_level_req": 1,
+    "topic_order": 1,
+    "conceptual_topic": false,
     "requirements": [
       5,
       6
@@ -41,6 +45,8 @@
     "prereqs": "<span class=\"text-sky-600 font-semibold\">Stack data structure</span>\r\n\r\n<ul><li>Last-In, First-Out (LIFO)</li>\r\n<li>The last element added to the stack is the first that is removed</li>\r\n<li>Think of a stack of cafeteria trays: you can only add and remove a tray at the top.</li>\r\n<li>Common operations: <code>push()</code>, <code>pop()</code>, <code>peek() / top()</code>, <code>isEmpty()</code></li>\r\n<li>Normal list in Python; <code>stack<></code> in C++; <code>ArrayDeque<></code> in Java (<code>Stack<></code> is mostly legacy now)</li>\r\n<li>Of course, you can use a standard dynamic array in any language for a stack, but some languages have built-in stack data structures (though in some problems it is easier to just use an array)</li></ul>",
     "mini_level_req": 1,
     "user_level_req": 1,
+    "topic_order": 2,
+    "conceptual_topic": false,
     "requirements": [
       5,
       6
@@ -58,6 +64,8 @@
     "prereqs": "<span class=\"text-sky-600 font-semibold\">General binary search</span>\r\n\r\n<ul><li>Array must be sorted first</li>\r\n<li>Always find the middle index</li>\r\n<li>If the target is less than the middle, search the left half of the array</li>\r\n<li>If the target is greater than the middle, search the right half of the array</li>\r\n<li>Cutting array in half every step = <code>O(log n)</code> time complexity</li></ul>\r\n\r\n<h2 class=\"font-semibold text-lg\">Python Implmentation:</h2><pre><code class=\"language-py\">def binary_search(nums, target):\r\n    l, r = 0, len(nums) - 1\r\n\r\n    while l <= r:\r\n        mid = (l + r) // 2\r\n\r\n        if nums[mid] == target:\r\n            return mid\r\n\r\n        elif nums[mid] < target:\r\n            l = mid + 1\r\n\r\n        else:\r\n            r = mid - 1\r\n\r\n    return -1</code></pre>\r\n<h2 class=\"font-semibold text-lg\">C++ Implmentation</h2><pre><code class=\"language-cpp\">int binary_search(vector&lt;int&gt;& nums, int target) {\r\n    int l = 0; \r\n    int r = nums.size() - 1;\r\n\r\n    while (l <= r) {\r\n        // if input sizes are very large, do int mid = l + (r - l) / 2;\r\n        // this is to prevent integer overflow\r\n        int mid = (l + r) / 2;\r\n\r\n        if (nums[mid] == target) {\r\n            return mid;\r\n\r\n        } else if (nums[mid] < target) {\r\n            l = mid + 1;\r\n\r\n        } else { \r\n            r = mid - 1;\r\n        }\r\n    }\r\n\r\n    return -1;\r\n}</code></pre>\r\n<h2 class=\"font-semibold text-lg\">Java Implmentation</h2><pre><code class=\"language-java\">public static int binarySearch(int[] nums, int target) {\r\n    int l = 0;\r\n    int r = nums.length - 1;\r\n\r\n    while (l <= r) {\r\n        // if input sizes are very large, do int mid = l + (r - l) / 2;\r\n        // this is to prevent integer overflow\r\n        int mid = (l + r) / 2;\r\n\r\n        if (nums[mid] == target) {\r\n            return mid; \r\n\r\n        } else if (nums[mid] < target) {\r\n            l = mid + 1; \r\n\r\n        } else {\r\n            r = mid - 1;\r\n        }\r\n    }\r\n\r\n    return -1;\r\n}</code></pre>",
     "mini_level_req": 1,
     "user_level_req": 2,
+    "topic_order": 1,
+    "conceptual_topic": false,
     "requirements": [
       2
     ]
@@ -74,6 +82,8 @@
     "prereqs": "",
     "mini_level_req": 3,
     "user_level_req": 0,
+    "topic_order": 5,
+    "conceptual_topic": false,
     "requirements": [
       1
     ]
@@ -88,8 +98,10 @@
     "description": "Simulation competitive programming is where one solves a particular problem by writing code that simulates a real-world procedure, game, or a sequence of actions as it is stated in the problem itself. This type of problem-solving does not involve searching for complicated formulas or sophisticated data structures. In most cases, this kind of problem solving requires accurate tracking and updating of the system's \"state\" through the use of loops, arrays, or simple conditional statements.",
     "topic_level": 1,
     "prereqs": "",
-    "mini_level_req": 2,
+    "mini_level_req": 1,
     "user_level_req": 0,
+    "topic_order": 3,
+    "conceptual_topic": false,
     "requirements": [
       1
     ]
@@ -106,6 +118,8 @@
     "prereqs": "<span class=\"text-blue-600 font-semibold\">Fixed-Sized Sliding Window</span>\r\n\r\n<ul><li>Processes contiguous subarrays/substrings with size <code>k</code></li>\r\n<li>Usually <code>O(n)</code> time complexity</li>\r\n<li>First, build/compute the initial window</li>\r\n<li>Then, slide the window (duh)</li>\r\n<li>Add the incoming element at index <code>i</code> to the window</li>\r\n<li>Remove the old element at the start of the window at index <code>i - k</code></li>\r\n<li>Update your overall answer (e.g., max sum, min sum, etc.)</li></ul>\r\n\r\n<span class=\"text-blue-600 font-semibold\">Dynamic Sliding Window</span>\r\n\r\n<ul><li>Find contiguous subarrays/substrings that satisfy a certain condition</li>\r\n<li>Size of window is not specified (hence, \"dynamic\")</li>\r\n<li>First, initialize two pointers at the start of the array/string</li>\r\n<li>Then, expand the window using the right pointer (usually done with a for-loop)</li>\r\n<li>Whenever the window violates the condition (determined by the problem), shrink the window using the left pointer</li>\r\n<li>Pseudocode to shrink window: <code>while current window is invalid, update your current result and move the left poitner</code> (as you can tell, this is done with a while loop)</li>\r\n<li>Update your overall answer (e.g., max length, min length, etc.)</li></ul>",
     "mini_level_req": 1,
     "user_level_req": 2,
+    "topic_order": 2,
+    "conceptual_topic": false,
     "requirements": [
       2
     ]
@@ -122,6 +136,24 @@
     "prereqs": "",
     "mini_level_req": 1,
     "user_level_req": 0,
+    "topic_order": 2,
+    "conceptual_topic": true,
+    "requirements": []
+  }
+},
+{
+  "model": "learning.cptopic",
+  "pk": 9,
+  "fields": {
+    "name": "Competitive Programming Basics / Input-Output",
+    "slug_name": "cp-basics-input-output",
+    "description": "In competitive programming, there are specific guidelines for writing code different from the ones that apply in a normal classroom setting. You will gain an understanding of how online judge systems judge your code, how to take input and give output, whether it is from standard input/output or file-based input/output, and how to deal with multiple test cases. Also, integer overflow will be a problem at some point, and you will learn how to handle it with 64-bit integer types.",
+    "topic_level": 1,
+    "prereqs": "<span class=\"text-sky-600 font-semibold\">Basic syntax of a programming language</span>\r\n\r\n<ul><li><span class=\"font-semibold text-indigo-800\">Variables & Primitive Data Types:</span> How to declare and modify variables; working with floating-point numbers, booleans, and characters</li>\r\n<li><span class=\"font-semibold text-indigo-800\">Operators:</span> Arithmetic operations (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>); comparison operators (<code>==</code>, <code>!=</code>, <code>></code>, <code><</code>,  <code>>=</code>, <code><=</code>); logic operators: (<code>&&</code>, <code>||</code>, <code>!</code>)</li>\r\n<li><span class=\"font-semibold text-indigo-800\">Conditional statements:</span> <code>if</code>, <code>else if</code> (<code>elif</code> in Python), <code>else</code> blocks</li>\r\n<li><span class=\"font-semibold text-indigo-800\">Loops:</span> <code>for</code> and <code>while</code> loops</li>\r\n<li><span class=\"font-semibold text-indigo-800\">Functions, Arrays, Strings:</span> Calling functions, using built-in functions; indexing arrays and strings; built-in functions and operations for arrays and strings</li></ul>",
+    "mini_level_req": 1,
+    "user_level_req": 0,
+    "topic_order": 1,
+    "conceptual_topic": true,
     "requirements": []
   }
 },
@@ -193,7 +225,7 @@
     "external_id": "201B",
     "difficulty": "ABC",
     "category_difficulty": "EASY",
-    "description": "The Republic of AtCoder has N mountains. The i-th mountain has a name <code>S<sub>i</sub></code> and a height of <code>T<sub>i</sub></code>.\r\n\r\nReturn the name of the second highest mountain there. It is guaranteed that all the mountains have different names and different heights.\r\n\r\n<strong>Constraints</strong>\r\n<ul class=\"list-disc list-inside\">\r\n<li>2 ≤ <code>N</code> ≤ 1000</li>\r\n<li>1 ≤ (the length of <code>S<sub>i</sub></code>) ≤ 15</li>\r\n<li>1 ≤ <code>T<sub>i</sub></code> ≤ 10<sup>5</sup></li>\r\n<li><code>S<sub>i</sub></code> != <code>S<sub>j</sub></code> (i != j)</li>\r\n<li><code>T<sub>i</sub></code> != <code>T<sub>j</sub></code> (i != j)</li>\r\n<li><code>S<sub>i</sub></code> consists of uppercase English letters, lowercase English letters, and digits.</li>\r\n<li><code>N</code> and <code>T<sub>i</sub></code> are integers.</li>\r\n</ul>",
+    "description": "The Republic of AtCoder has N mountains. The i-th mountain has a name <code>S<sub>i</sub></code> and a height of <code>T<sub>i</sub></code>.\r\n\r\nReturn the name of the second highest mountain there. It is guaranteed that all the mountains have different names and different heights.\r\n\r\n<strong>Constraints</strong>\r\n<ul class=\"list-disc list-inside\"><li>2 ≤ <code>N</code> ≤ 1000</li>\r\n<li>1 ≤ (the length of <code>S<sub>i</sub></code>) ≤ 15</li>\r\n<li>1 ≤ <code>T<sub>i</sub></code> ≤ 10<sup>5</sup></li>\r\n<li><code>S<sub>i</sub></code> != <code>S<sub>j</sub></code> (i != j)</li>\r\n<li><code>T<sub>i</sub></code> != <code>T<sub>j</sub></code> (i != j)</li>\r\n<li><code>S<sub>i</sub></code> consists of uppercase English letters, lowercase English letters, and digits.</li>\r\n<li><code>N</code> and <code>T<sub>i</sub></code> are integers.</li></ul>\r\n\r\nInput\r\nInput is given from Standard Input in the following format:\r\n\r\nN\r\nS<sub>1</sub> ​T<sub>1</sub>\r\nS<sub>2​</sub> T<sub>2</sub>\r\n⋮\r\nS<sub>N</sub> T<sub>N</sub>\r\n​\r\nOutput\r\nPrint the name of the second highest mountain.\r\n\r\nSample Input 1\r\n3\r\nEverest 8849\r\nK2 8611\r\nKangchenjunga 8586\r\n\r\nSample Output 1\r\nK2\r\n\r\nSample Input 2\r\n4\r\nKita 3193\r\nAino 3189\r\nFuji 3776\r\nOkuhotaka 3190\r\n\r\nSample Output 2\r\nKita\r\n\r\nSample Input 3\r\n4\r\nQCFium 2846\r\nchokudai 2992\r\nkyoprofriends 2432\r\npenguinman 2390\r\n\r\nSample Output 3\r\nQCFium",
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
@@ -878,6 +910,139 @@
     "difficulty": "800",
     "category_difficulty": "EASY",
     "description": "Those days, many boys use beautiful girls' photos as avatars in forums. So it is pretty hard to tell the gender of a user at the first glance. Last year, our hero went to a forum and had a nice chat with a beauty (he thought so). After that they talked very often and eventually they became a couple in the network.\r\n\r\nBut yesterday, he came to see \"her\" in the real world and found out \"she\" is actually a very strong man! Our hero is very sad and he is too tired to love again now. So he came up with a way to recognize users' genders by their user names.\r\n\r\nThis is his method: if the number of distinct characters in one's user name is odd, then he is a male, otherwise she is a female. You are given the string that denotes the user name, please help our hero to determine the gender of this user by his method.\r\n\r\nInput\r\nThe first line contains a non-empty string, that contains only lowercase English letters — the user name. This string contains at most 100 letters.\r\n\r\nOutput\r\nIf it is a female by our hero's method, print <code>\"CHAT WITH HER!\"</code> (without the quotes), otherwise, print <code>\"IGNORE HIM!\"</code> (without the quotes).\r\n\r\nExamples\r\n\r\ninput\r\nwjmzbmr\r\noutput\r\nCHAT WITH HER!\r\n\r\ninput\r\nxiaodao\r\noutput\r\nIGNORE HIM!\r\n\r\ninput\r\nsevenkplus\r\noutput\r\nCHAT WITH HER!",
+    "topic": "arrays-hashing",
+    "topic_relation": 1,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 42,
+  "fields": {
+    "title": "Watermelon",
+    "platform": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/4/A",
+    "slug": "watermelon",
+    "external_id": "4A",
+    "difficulty": "800",
+    "category_difficulty": "EASY",
+    "description": "One hot summer day Pete and his friend Billy decided to buy a watermelon. They chose the biggest and the ripest one, in their opinion. After that the watermelon was weighed, and the scales showed <code>w</code> kilos. They rushed home, dying of thirst, and decided to divide the berry, however they faced a hard problem.\r\n\r\nPete and Billy are great fans of even numbers, that's why they want to divide the watermelon in such a way that each of the two parts weighs even number of kilos, at the same time it is not obligatory that the parts are equal. The boys are extremely tired and want to start their meal as soon as possible, that's why you should help them and find out, if they can divide the watermelon in the way they want. For sure, each of them should get a part of positive weight.\r\n\r\nInput\r\nThe first (and the only) input line contains integer number <code>w</code> (<code>1 ≤ w ≤ 100</code>) — the weight of the watermelon bought by the boys.\r\n\r\nOutput\r\nPrint <code>YES</code>, if the boys can divide the watermelon into two parts, each of them weighing even number of kilos; and <code>NO</code> in the opposite case.\r\n\r\nExamples\r\n\r\ninput\r\n8\r\noutput\r\nYES\r\n\r\nNote\r\nFor example, the boys can divide the watermelon into two parts of 2 and 6 kilos respectively (another variant — two parts of 4 and 4 kilos).",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 43,
+  "fields": {
+    "title": "Way Too Long Words",
+    "platform": "Codeforces",
+    "url": "https://codeforces.com/problemset/problem/71/A",
+    "slug": "way-too-long-words",
+    "external_id": "71A",
+    "difficulty": "800",
+    "category_difficulty": "EASY",
+    "description": "Sometimes some words like <code>\"localization\"</code> or <code>\"internationalization\"</code> are so long that writing them many times in one text is quite tiresome.\r\n\r\nLet's consider a word too long, if its length is strictly more than 10 characters. All too long words should be replaced with a special abbreviation.\r\n\r\nThis abbreviation is made like this: we write down the first and the last letter of a word and between them we write the number of letters between the first and the last letters. That number is in decimal system and doesn't contain any leading zeroes.\r\n\r\nThus, <code>\"localization\"</code> will be spelt as <code>\"l10n\"</code>, and <code>\"internationalization\"</code> will be spelt as <code>\"i18n\"</code>.\r\n\r\nYou are suggested to automatize the process of changing the words with abbreviations. At that all too long words should be replaced by the abbreviation and the words that are not too long should not undergo any changes.\r\n\r\nInput\r\nThe first line contains an integer <code>n</code> (<code>1 ≤ n ≤ 100</code>). Each of the following <code>n</code> lines contains one word. All the words consist of lowercase Latin letters and possess the lengths of from 1 to 100 characters.\r\n\r\nOutput\r\nPrint <code>n</code> lines. The <code>i</code>-th line should contain the result of replacing of the <code>i</code>-th word from the input data.\r\n\r\nExamples\r\n\r\ninput\r\n4\r\nword\r\nlocalization\r\ninternationalization\r\npneumonoultramicroscopicsilicovolcanoconiosis\r\n\r\noutput\r\nword\r\nl10n\r\ni18n\r\np43s",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 44,
+  "fields": {
+    "title": "Add Two Integers",
+    "platform": "LeetCode",
+    "url": "https://leetcode.com/problems/add-two-integers/description/",
+    "slug": "add-two-integers",
+    "external_id": "2235",
+    "difficulty": "Easy",
+    "category_difficulty": "EASY",
+    "description": "<p>Given two integers <code>num1</code> and <code>num2</code>, return <em>the <strong>sum</strong> of the two integers</em>.</p>\r\n<p><strong class=\"example\">Example 1:</strong></p>\r\n<pre><strong>Input:</strong> num1 = 12, num2 = 5\r\n<strong>Output:</strong> 17\r\n<strong>Explanation:</strong> num1 is 12, num2 is 5, and their sum is 12 + 5 = 17, so 17 is returned.\r\n</pre>\r\n<p><strong class=\"example\">Example 2:</strong></p>\r\n<pre><strong>Input:</strong> num1 = -10, num2 = 4\r\n<strong>Output:</strong> -6\r\n<strong>Explanation:</strong> num1 + num2 = -6, so -6 is returned.\r\n</pre>\r\n<p><strong>Constraints:</strong></p>\r\n<ul><li><code>-100 &lt;= num1, num2 &lt;= 100</code></li></ul>",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 45,
+  "fields": {
+    "title": "Defanging an IP Address",
+    "platform": "LeetCode",
+    "url": "https://leetcode.com/problems/defanging-an-ip-address/description/",
+    "slug": "defanging-an-ip-address",
+    "external_id": "1108",
+    "difficulty": "Easy",
+    "category_difficulty": "EASY",
+    "description": "<p>Given a valid (IPv4) IP <code>address</code>, return a defanged version of that IP address.</p>\r\n<p>A <em>defanged IP address</em> replaces every period <code>&quot;.&quot;</code> with <code>&quot;[.]&quot;</code>.</p>\r\n<p><strong class=\"example\">Example 1:</strong></p>\r\n<pre><strong>Input:</strong> address = &quot;1.1.1.1&quot;\r\n<strong>Output:</strong> &quot;1[.]1[.]1[.]1&quot;\r\n</pre><p><strong class=\"example\">Example 2:</strong></p>\r\n<pre><strong>Input:</strong> address = &quot;255.100.50.0&quot;\r\n<strong>Output:</strong> &quot;255[.]100[.]50[.]0&quot;\r\n</pre>\r\n<p><strong>Constraints:</strong></p>\r\n<ul><li>The given <code>address</code> is a valid IPv4 address.</li></ul>",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 46,
+  "fields": {
+    "title": "Even or Odd",
+    "platform": "Codewars",
+    "url": "https://www.codewars.com/kata/53da3dbb4a5168369a0000fe/train",
+    "slug": "even-or-odd",
+    "external_id": "53da3dbb4a5168369a0000fe",
+    "difficulty": "8kyu",
+    "category_difficulty": "EASY",
+    "description": "Create a function that takes an integer as an argument and returns <code>\"Even\"</code> for even numbers or <code>\"Odd\"</code> for odd numbers.",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 47,
+  "fields": {
+    "title": "Sum of positive",
+    "platform": "Codewars",
+    "url": "https://www.codewars.com/kata/5715eaedb436cf5606000381/train",
+    "slug": "sum-of-positive",
+    "external_id": "5715eaedb436cf5606000381",
+    "difficulty": "8kyu",
+    "category_difficulty": "EASY",
+    "description": "Task\r\nYou get an array of numbers, return the sum of all of the positives ones.\r\n\r\nExample\r\n<ul><li><code>[1, -4, 7, 12]</code> => 1+7+12=20</li></ul>\r\n\r\nNote\r\nIf there is nothing to sum, the sum is default to <code>0</code>.",
+    "topic": "absolute-beginner",
+    "topic_relation": 9,
+    "user_level_access": 0,
+    "mini_level_access": 1,
+    "difficulty_color": "text-green-500"
+  }
+},
+{
+  "model": "problems.problem",
+  "pk": 48,
+  "fields": {
+    "title": "Disemvowel Trolls",
+    "platform": "Codewars",
+    "url": "https://www.codewars.com/kata/52fba66badcd10859f00097e/train",
+    "slug": "disemvowel-trolls",
+    "external_id": "52fba66badcd10859f00097e",
+    "difficulty": "7kyu",
+    "category_difficulty": "EASY",
+    "description": "Trolls are attacking your comment section!\r\n\r\nA common way to deal with this situation is to remove all of the vowels from the trolls' comments, neutralizing the threat.\r\n\r\nYour task is to write a function that takes a string and return a new string with all vowels removed.\r\n\r\nFor example, the string <code>\"This website is for losers LOL!\"</code> would become <code>\"Ths wbst s fr lsrs LL!\"</code>.\r\n\r\nNote: for this kata <code>y</code> isn't considered a vowel.",
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
@@ -1885,6 +2050,168 @@
   }
 },
 {
+  "model": "problems.hint",
+  "pk": 115,
+  "fields": {
+    "problem": 42,
+    "order": 1,
+    "text": "This is a single-test-case problem. You can see the template for that in your skill tree. Here, we only have to read in one integer."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 116,
+  "fields": {
+    "problem": 42,
+    "order": 2,
+    "text": "This problem might look scary because of how many words there are, but you shouldn't be scared. Very frequently, you will see problems like these with long backstories. The best way to solve these kinds of problems is to cherry-pick only the important information. What do we actually care about for the value <code>w</code>?"
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 117,
+  "fields": {
+    "problem": 42,
+    "order": 3,
+    "text": "Let's look at more examples. For <code>w = 5</code>, the answer would be <code>NO</code> because you can't split <code>5</code> into two even numbers. For <code>w = 10</code>, the answer would be <code>YES</code> because you can split <code>10</code> into two even numbers (you can split <code>10</code> into <code>5</code> and <code>5</code>). However, the answer for <code>w = 2</code> would be <code>NO</code>."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 118,
+  "fields": {
+    "problem": 43,
+    "order": 1,
+    "text": "This is a multiple-test-case problem. You can see the template for that in your skill tree. Here, <code>n</code> is the number of test cases you have. You can name the variable <code>t</code> for that if you'd like, if it makes things easier to understand."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 119,
+  "fields": {
+    "problem": 43,
+    "order": 2,
+    "text": "Try to extract the important information from the text. Pay attention to this line: \"Let's consider a word too long, if its length is strictly more than 10 characters\". So a word is too long if <code>length > 10</code>. This line is also pretty important: \"we write down the first and the last letter of a word and between them we write the number of letters between the first and the last letters\"."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 120,
+  "fields": {
+    "problem": 43,
+    "order": 3,
+    "text": "If the length of the word is <code><= 10</code>, then simply print the word. Otherwise, we have to print the abbreviation. The number in the abbreviation is just <code>length - 2</code>, since you don't count the first and last letters."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 121,
+  "fields": {
+    "problem": 44,
+    "order": 1,
+    "text": "This is not a single-test-case problem, nor a multi-test-case problem. Why? - Well, you kind of have to memorize different formats for different Competitive Programming websites. Websites like Codeforces, USACO, AtCoder, and CSES utilize actual Competitive Programming input/output, where you have to physically read in the input data and print your answer. However, websites like LeetCode and Codewars use functional input/output, meaning you have to complete a function and return your answer. The inputs are the function parameters, so you don't have to physically read the input data."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 122,
+  "fields": {
+    "problem": 44,
+    "order": 2,
+    "text": "Hopefully, this problem isn't too challenging (since it's mostly basic syntax). Instead of printing your answer, you need to return it. Specifically, return <code>num1 + num2</code>."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 123,
+  "fields": {
+    "problem": 45,
+    "order": 1,
+    "text": "This is not a single-test-case problem nor a multi-test-case problem. This is a functional input-output problem where the function's parameters are the inputs. To output, return your answer."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 124,
+  "fields": {
+    "problem": 45,
+    "order": 2,
+    "text": "Don't worry about trying to verify if the given string is a valid IP Address. In the problem constraints, it says it is a valid IP Address, so you can assume it is. Instead of looking at the string as a whole, what if you just look at each character? Which ones stay the same, and which ones don't?"
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 125,
+  "fields": {
+    "problem": 45,
+    "order": 3,
+    "text": "You should loop through the string. However, be careful not to modify the actual string, as strings are immutable (unchangeable) in some languages (C++ is an exception, though). Regardless if a string is mutable or not, the best practice is to create an empty string and rebuild the new IP Address there."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 126,
+  "fields": {
+    "problem": 46,
+    "order": 1,
+    "text": "You know that a number is even if it is divisible by 2; otherwise, it's odd. The modulo operator (<code>%</code>) should be useful here."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 127,
+  "fields": {
+    "problem": 46,
+    "order": 2,
+    "text": "If <code>number % 2 == 0</code>, return <code>\"Even\"</code>;  else, return <code>\"Odd\"</code>."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 128,
+  "fields": {
+    "problem": 47,
+    "order": 1,
+    "text": "You should probably loop through each of the numbers. You should also keep an answer variable so you can add the positive numbers to it and return it after the loop. What should you be checking for each number?"
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 129,
+  "fields": {
+    "problem": 47,
+    "order": 2,
+    "text": "We know a number is positive if <code>number > 0</code>. So, for each number, add it to your answer variable if <code>number > 0</code>. If <code>number < 0</code>, nothing happens, because we shouldn't add it."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 130,
+  "fields": {
+    "problem": 48,
+    "order": 1,
+    "text": "This problem is very similar to LeetCode 1108. Defanging an IP Address (available on Algostep) and Vowel Count on Codewars (also available on Algostep). It might be worth reading these problems before trying this one."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 131,
+  "fields": {
+    "problem": 48,
+    "order": 2,
+    "text": "Because you don't know where the vowels are in the string beforehand, you should loop through it. Additionally, you should also initialize an empty string, so you can build a new string without the vowels."
+  }
+},
+{
+  "model": "problems.hint",
+  "pk": 132,
+  "fields": {
+    "problem": 48,
+    "order": 3,
+    "text": "For each character, you need to check if it is a vowel. If it is not a vowel, add the character to the new string. Otherwise, do nothing (don't add it)."
+  }
+},
+{
   "model": "problems.editorial",
   "pk": 2,
   "fields": {
@@ -2282,6 +2609,76 @@
     "explanation": "When it comes to problems like these with long descriptions, you need to cherry-pick the actually useful information out of them. Here, we get an interesting yet useless backstory; in fact, we could get rid of the first two paragraphs and still be able to solve this problem.\r\n\r\nThe key information we actually need is this line: if the number of distinct characters in one's user name is odd, then he is a male, otherwise she is a female.\r\n\r\nSo, we have to count the number of unique characters in the given string. But how do we do that?\r\n\r\n\r\nMaybe we can keep a variable for every letter in the alphabet. Then we can count how many times each letter appears in the string as we loop through it. The only problem is that it takes too long to type out. \r\n\r\nWe have to think a bit smarter. Whenever you see an approach like this where you might have to keep variables for every single item (like letters, numbers, etc.), you can almost always avoid it by using a data structure to store them instead.\r\n\r\n\r\nBut what data structure would help us here? Well, the keyword here is \"unique\". Two primary data structures store unique items: hash sets and hash maps. \r\n\r\nAre we dealing with keys and values here? - Maybe, since maybe we count the number of times each letter appears? While we could do this, it is unnecessary. We only need to know the number of unique letters, not how many times we see each letter.\r\n\r\nSo, let's use a hash set. Note that \"hash set\" is more of a fancy term, so we can just call it a \"set\". Now the problem becomes very simple. We will add each character in the string to the set. Since sets only store unique values, we won't have to worry about adding the same letter more than once. \r\n\r\n\r\nNow, the number of unique letters is simply the number of letters in the set. Why? - Because the set handles duplicates, it will only store the unique letters in the string. So, the number of letters in the set is the number of unique letters in the string.\r\n\r\nBut we're not quite done yet. We have to check if the number of unique letters is even or odd. We can do that with the modulo <code>%</code> operator by doing modulo <code>2</code>.\r\n\r\n\r\nImplementation Note: Instead of looping through the string and adding each character to the set, some languages allow you to directly convert a data type (in this case, a string) into a set.",
     "py_solution": "username = input().strip()\r\nunique = set(username)\r\n\r\nif len(unique) % 2 == 0:\r\n    print(\"CHAT WITH HER!\")\r\n\r\nelse:\r\n    print(\"IGNORE HIM!\")",
     "cpp_solution": "#include <iostream>\r\n#include <string>\r\n#include <unordered_set>\r\nusing namespace std;\r\n\r\nint main(){\r\n    ios::sync_with_stdio(false); cin.tie(nullptr);\r\n    \r\n    string s;\r\n    cin >> s;\r\n    \r\n    // set<char> also works\r\n    unordered_set<char> unique(s.begin(), s.end());\r\n\r\n    if (unique.size() % 2 == 0){\r\n        cout << \"CHAT WITH HER!\\n\";\r\n        \r\n    } else{\r\n        cout << \"IGNORE HIM!\\n\";\r\n    }\r\n\r\n    return 0;\r\n}"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 42,
+  "fields": {
+    "problem": 42,
+    "explanation": "Whenever you come across a wordy problem like this, do not immediately assume that it is a hard problem. Many problems with a lot of wording are actually extremely simple if you strip away all the unnecessary backstory.\r\n\r\nTo solve wordy problems like these, you need to extract the actually important information from all the text.\r\n\r\nFor example, we don't really care about Pete and Billy at all, and we don't care that it's summertime. But we do learn that \"Pete and Billy are great fans of even numbers\". This might be useful.\r\n\r\nHere's another important part: \"they want to divide the watermelon in such a way that each of the two parts weighs even number of kilos\". This is literally the problem right here. See how, out of the two paragraphs of text, only one sentence actually mattered? \r\n\r\nNow, not every problem will only have one important sentence, but the idea is that you rarely ever need to know the content of all the text for a problem.\r\n\r\n\r\nOkay, now we need to solve the problem. We want to divide the watermelon into two parts such that each part is an even weight. So, we only care about the value of <code>w</code>. Hopefully, you can see that <code>w</code> has to be even, since any even number divided by 2 gives two even numbers; you cannot achieve this with an odd number.\r\n\r\nSo all we need to do is print <code>YES</code> if <code>w</code> is even; otherwise, we print <code>NO</code>.\r\n\r\n<em>However</em>, pay attention to what the problem says: \"two parts weighs even number of kilos\". The two parts have to be even. Why does this matter for even numbers? Isn't it guaranteed for the two parts to be even? \r\n\r\nNo! Not for <code>w = 2</code>. If you split <code>2</code>, you get <code>1</code> and <code>1</code>; two odd numbers. So, <code>w</code> has to be <code>> 2</code>. These are what we call \"edge cases\". These are specific cases that don't usually fit within a standard algorithm, and they usually reside on the boundaries of the problem constraints.",
+    "py_solution": "import sys\r\n\r\ndef main():\r\n    data = sys.stdin.read().strip().split()\r\n\r\n    w = int(data[0])\r\n\r\n    if w % 2 == 0 and w > 2:\r\n        print(\"YES\")\r\n    \r\n    else:\r\n        print(\"NO\")\r\n\r\nif __name__ == \"__main__\":\r\n    main()",
+    "cpp_solution": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nint main() {\r\n    ios::sync_with_stdio(false);\r\n    cin.tie(nullptr);\r\n\r\n    int w; \r\n    cin >> w;\r\n\r\n    if (w % 2 == 0 && w > 2){\r\n         cout << \"YES\\n\";\r\n\r\n    } else {\r\n         cout << \"NO\\n\";\r\n    }\r\n\r\n    return 0;\r\n}"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 43,
+  "fields": {
+    "problem": 43,
+    "explanation": "This problem is fairly word-heavy, but you should learn that you rarely ever have to memorize the small details in the text. This isn't English class.\r\n\r\nThe strategy for problems like these is to extract the important information from the text. \r\n\r\nLet's look at the actually important information:\r\n\r\n<ul><li>\"a word too long, if its length is strictly more than 10 characters\"</li>\r\n<li>\"we write down the first and the last letter of a word and between them we write the number of letters between the first and the last letters\"</li>\r\n</ul>\r\n\r\nWe'll call the length of the word <code>word_len</code>. \r\n\r\nA word will be too long if <code>word_len > 10</code>. However, that isn't the confusing part of the problem. The second important point might sound confusing, so let's break it down.\r\n\r\nObviously, we need to get the first and last characters. The second part is the number that goes between these two characters. The number is just <code>word_len - 2</code>. Why? - It asks for the number of letters <em>between</em> the first and last letters. So, we just don't count the first and last letters.\r\n\r\n\r\nThe problem can be broken into two simple cases:\r\n\r\n<ul><li><code>word_len <= 10</code> - Print <code>word</code></li>\r\n<li><code>word_len > 10</code> - Print first letter + remaining length + last letter</li></ul>",
+    "py_solution": "import sys\r\n\r\ndef main():\r\n    data = sys.stdin.read().strip().split()\r\n\r\n    idx = 0\r\n    t = int(data[idx])\r\n    idx += 1\r\n\r\n    for _ in range(t):\r\n        word = data[idx]\r\n        idx += 1\r\n\r\n        if len(word) <= 10:\r\n            print(word)\r\n        \r\n        else:\r\n            first_char = word[0]\r\n            last_char = word[-1]\r\n            remaining_len = len(word) - 2\r\n            \r\n            # f-string\r\n            print(f\"{first_char}{remaining_len}{last_char}\")\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    main()",
+    "cpp_solution": "#include <bits/stdc++.h>\r\nusing namespace std;\r\n\r\nvoid solve(){\r\n    string word;\r\n    cin >> word;\r\n\r\n    int len = word.length();\r\n\r\n    if (len <= 10){\r\n        cout << word << '\\n';\r\n\r\n    } else{\r\n        char first_char = word[0];\r\n        char last_char = word[len - 1];\r\n        int remaining_len = len - 2;\r\n\r\n        cout << first_char << remaining_len << last_char << '\\n';\r\n    }\r\n}\r\n\r\nint main(){\r\n    ios::sync_with_stdio(false); \r\n    cin.tie(nullptr);\r\n    \r\n    int t;\r\n    cin >> t;\r\n\r\n    while (t--){\r\n        solve();\r\n    }\r\n\r\n    return 0;\r\n}"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 44,
+  "fields": {
+    "problem": 44,
+    "explanation": "If this problem is confusing, then you need to review the basic syntax of your programming language of choice. You will need to review what a function is, how the parameters of a function work, and how to return a value from a function. You will also need to know how to use the <code>+</code> sign as an arithmetic operation.\r\n\r\nJust return <code>num1 + num2</code>; there are no tricks or edge cases involved.",
+    "py_solution": "class Solution:\r\n    def sum(self, num1: int, num2: int) -> int:\r\n        return num1 + num2",
+    "cpp_solution": "class Solution {\r\npublic:\r\n    int sum(int num1, int num2) {\r\n        return num1 + num2;\r\n    }\r\n};"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 45,
+  "fields": {
+    "problem": 45,
+    "explanation": "In this problem, you should ask yourself this question: \"What changes, and what doesn't change?\" Here, the numbers in the IP Address do not change, but the <code>'.'</code> characters do. We need to replace every <code>'.'</code> with a <code>\"[.]</code>.\r\n\r\nBut how do we do that?\r\n\r\nWhenever you have a problem where you need to replace certain characters with something else, the best practice is not to actually edit the original string, but to create an empty string and build our new string there.\r\n\r\nIf we want to build our new string, we're going to have to do it character by character. So, let's loop through the characters of the string. For each character, we need to check if it is a <code>'.'</code>. If it is, then we add a <code>\"[.]\"</code> to our new string. This is the same thing as replacing this character.\r\n\r\nOtherwise (if it is a number), we can just add it to our new string like normal. Very frequently, you will see problems asking you to replace certain characters based on some condition, and usually you utilize the strategy of creating an empty string to rebuild the new one.\r\n\r\nImplementation Note: \r\nIn Java and Python, you can simply use the <code>.replace()</code> function to solve the problem in one line. While this is fine, it wouldn't necessarily work for all \"replace characters in string\" problems. For example, if the question were \"replace every <code>'.'</code> with a <code>\"[.]\"</code> if the number of odd numbers seen is a multiple of 3\", then simply using <code>.replace()</code> would fail. In that case, you should utilize the strategy of using an empty string to rebuild the new string.",
+    "py_solution": "class Solution:\r\n    def defangIPaddr(self, address: str) -> str:\r\n        ans = \"\"\r\n\r\n        for ch in address:\r\n            if ch == \".\":\r\n                ans += \"[.]\"\r\n            \r\n            else:\r\n                ans += ch\r\n        \r\n        return ans",
+    "cpp_solution": "class Solution {\r\npublic:\r\n    string defangIPaddr(string address) {\r\n        string ans = \"\";\r\n\r\n        // range-based for loop\r\n        for (char ch : address){\r\n            if (ch == '.'){\r\n                ans += \"[.]\";\r\n\r\n            } else{\r\n                ans += ch;\r\n            }\r\n        }\r\n\r\n        return ans;\r\n    }\r\n};"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 46,
+  "fields": {
+    "problem": 46,
+    "explanation": "If this problem is confusing, then you need to review the basic syntax of your programming language of choice. You will need to review what a function is, how the parameters of a function work, how to return a value, and how to work with if statements alongside the modulo (<code>%</code>) operator.\r\n\r\nHopefully, you know that a number is even if it is divisible by 2. The easiest way to check if a number is divisible by another number is by using the modulo <code>%</code> operator. \r\n\r\nGenerally, if <code>number % x == 0</code>, then <code>number</code> is divisible by <code>x</code>. So, you can check if a number is even by checking if <code>number % 2 == 0</code>.\r\n\r\nSo, if <code>number % 2 == 0</code>, return <code>\"Even\"</code>; otherwise, return <code>\"Odd\"</code>.",
+    "py_solution": "def even_or_odd(number):\r\n    if number % 2 == 0:\r\n        return \"Even\"\r\n\r\n    else:\r\n        return \"Odd\"",
+    "cpp_solution": "#include <string>\r\n// you should generally use this to avoid typing std:: over and over again\r\nusing namespace std; \r\n\r\nstring even_or_odd(int number) \r\n{\r\n  if (number % 2 == 0){\r\n    return \"Even\";\r\n    \r\n  } else{\r\n    return \"Odd\";\r\n  }\r\n}"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 47,
+  "fields": {
+    "problem": 47,
+    "explanation": "We should probably use a loop to iterate through the array. Typically, when we have to loop through an array and track something along the way (e.g the sum, the product, the number of evens, the number of odds, etc.), we keep an answer variable so we can simply add whatever to it and return it later.\r\n\r\nHere, we should use an answer variable because we're tracking the sum of all the positive numbers in the array.\r\n\r\nA number is positive if <code>number > 0</code>. So, for each number, check if <code>number > 0</code>. If it is, then add this number to our answer variable. Otherwise, we don't do anything because we don't need this number.",
+    "py_solution": "def positive_sum(arr):\r\n    ans = 0\r\n    \r\n    for num in arr:\r\n        if num > 0:\r\n            ans += num\r\n            \r\n    return ans",
+    "cpp_solution": "#include <vector>\r\nusing namespace std;\r\n\r\nint positive_sum(const vector<int>& vec) {\r\n  int ans = 0;\r\n  \r\n  // range-based for-loop\r\n  for (int num : vec){\r\n    if (num > 0){\r\n      ans += num;\r\n    }\r\n  }\r\n  \r\n  return ans;\r\n}"
+  }
+},
+{
+  "model": "problems.editorial",
+  "pk": 48,
+  "fields": {
+    "problem": 48,
+    "explanation": "It might be worth reading LeetCode 1108. Defanging an IP Address and Vowel Count on Codewars before trying to solve this problem, as this problem essentially combines the two.\r\n\r\nBecause you don't know where the vowels are beforehand, you have to iterate through the string to know where they are. Additionally, you should initialize an empty string to build the new string without vowels. In most problems where you have to replace or exclude characters, building the new string is often the most straightforward way.\r\n\r\nSo, for each character, if it is not a vowel, then add it to the string. Otherwise, do nothing (don't add it). \r\n\r\nTo check if a character is a vowel, you have a couple of options:\r\n\r\n1. Manually check using ORs (<code>ch == 'a' or ch == 'e' or etc...</code>)\r\n2. Keep a string of all the vowels, and check if the character is in this string \r\n\r\nEither way works fine, but they have their own trade-offs. Manually checking using ORs is more computationally efficient, but takes a lot of time to type out. Keeping a string of all the vowels and checking if the character is in it takes much less time to type, but it is slightly slower computationally.",
+    "py_solution": "def disemvowel(string_):\r\n    ans = \"\"\r\n    vowels = \"aeiouAEIOU\"\r\n    \r\n    for ch in string_:\r\n        if ch not in vowels:\r\n            ans += ch\r\n    \r\n    return ans",
+    "cpp_solution": "# include <string>\r\nusing namespace std;\r\n\r\nstring disemvowel(const string& str) {\r\n  string ans = \"\";\r\n  string vowels = \"aeiouAEIOU\";\r\n  \r\n  // range-based for-loop\r\n  for (char ch : str){\r\n    if (vowels.find(ch) == string::npos){\r\n      ans += ch;\r\n    }\r\n  }\r\n  \r\n  return ans;\r\n}"
   }
 }
 ]

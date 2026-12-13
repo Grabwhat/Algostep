@@ -18,7 +18,7 @@ class HomePage(LoginRequiredMixin, TemplateView):
         context['title'] = 'Home'
         context |= aggregate_problems(self.request.user)
 
-        unlocked_topics = self.request.user.unlocked_topics.filter(usertopic__status='UNLOCKED')
+        unlocked_topics = self.request.user.unlocked_topics.filter(usertopic__status='UNLOCKED', conceptual_topic=False)
         context['unlocked_topics'] = unlocked_topics
 
         context['problems_in_progress'] = ProblemStatus.objects.filter(user=self.request.user, status='IN_PROGRESS')

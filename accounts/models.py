@@ -106,7 +106,11 @@ class Profile(models.Model):
                 self.mini_level = 1
 
                 curr_level = core_user.user_level
-                next_lvl = (level_2_num[curr_level] + 1) % 3
+
+                if level_2_num[curr_level] + 1 >= 3:
+                    next_lvl = 2
+                    self.mini_level = self.MAX_LEVELS
+
                 core_user.user_level = num_2_level[next_lvl]
                 
                 core_user.save(update_fields=['user_level'])

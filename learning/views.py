@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
-from .models import CPTopic
+from .models import CPTopic, UserTopic
 
 level_2_num= {
     'new': 0,   
@@ -47,14 +47,21 @@ def skill_tree(request):
 
         topic.user_level_requirement = num_2_level[topic.user_level_req]
 
+        if not topic.locked:
+            UserTopic.objects.get_or_create(
+                user=request.user,
+                topic=topic,
+                defaults={'status': 'UNLOCKED'}
+            )
+
 
     context = {
         'level': level,
         'mini_level': mini_level,
-        'level1': CPTopic.objects.filter(topic_level=1).order_by('topic_order'),
-        'level2': CPTopic.objects.filter(topic_level=2).order_by('topic_order'),
-        'level3': CPTopic.objects.filter(topic_level=3).order_by('topic_order'),
-        'level4': CPTopic.objects.filter(topic_level=4).order_by('topic_order'),
+        'level1': sorted([topic for topic in topics if topic.topic_level == 1], key=lambda t : t.topic_order),
+        'level2': sorted([topic for topic in topics if topic.topic_level == 2], key=lambda t : t.topic_order),
+        'level3': sorted([topic for topic in topics if topic.topic_level == 3], key=lambda t : t.topic_order),
+        'level4': sorted([topic for topic in topics if topic.topic_level == 4], key=lambda t : t.topic_order),
         'unlocked_topics': unlocked_topic_id
     }
 

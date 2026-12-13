@@ -8,11 +8,13 @@
     "description": "Arrays and hashing are some basic data structures that help in storing and managing data effectively. An array is defined as a sequence of values that are stored adjacent to one another in memory, and therefore you can find any particular value in the array if you know its index. But it will take a long time to find out a particular value in unsorted arrays and also insertion and deletion operations in arrays will take much time since you need to do operations on all the elements of the array. On the other hand, hashing will allow you to overcome the searching operation in an array. It maps data to an index with the help of a hash function, making access to that data incredibly fast.",
     "topic_level": 1,
     "prereqs": "<span class=\"text-sky-600 font-semibold\">What a hash set is and how/when to use one.</span>\r\n\r\n<ul><li>Checks if an element is inside (membership) in <code>O(1)</code> time</li>\r\n<li>Inserting and removing is also <code>O(1)</code></li>\r\n<li>Stores unique items</li>\r\n<li><code>set()</code> in Python; <code>unordered_set<> / set<></code> in C++; <code>HashSet<></code> in Java</li></ul>\r\n\r\n<span class=\"text-sky-600 font-semibold\">What a hash map is and how/when to use one.</span>\r\n\r\n<ul><li>Lookups, insertions, and deletions in <code>O(1)</code> time</li>\r\n<li>Stores key-value pairs</li>\r\n<li>Checking membership for keys is also <code>O(1)</code></li>\r\n<li>dictionaries in Python; <code>unordered_map<> / map<></code> in C++; <code>HashMap<></code> in Java</li></ul>",
-    "mini_level_req": 2,
+    "mini_level_req": 3,
     "user_level_req": 0,
     "topic_order": 4,
     "conceptual_topic": false,
-    "requirements": []
+    "requirements": [
+      6
+    ]
   }
 },
 {
@@ -98,12 +100,13 @@
     "description": "Simulation competitive programming is where one solves a particular problem by writing code that simulates a real-world procedure, game, or a sequence of actions as it is stated in the problem itself. This type of problem-solving does not involve searching for complicated formulas or sophisticated data structures. In most cases, this kind of problem solving requires accurate tracking and updating of the system's \"state\" through the use of loops, arrays, or simple conditional statements.",
     "topic_level": 1,
     "prereqs": "",
-    "mini_level_req": 1,
+    "mini_level_req": 2,
     "user_level_req": 0,
     "topic_order": 3,
     "conceptual_topic": false,
     "requirements": [
-      1
+      8,
+      9
     ]
   }
 },
@@ -210,7 +213,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -229,7 +232,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -267,7 +270,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -286,7 +289,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -305,7 +308,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -913,7 +916,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },
@@ -1046,7 +1049,7 @@
     "topic": "arrays-hashing",
     "topic_relation": 1,
     "user_level_access": 0,
-    "mini_level_access": 1,
+    "mini_level_access": 3,
     "difficulty_color": "text-green-500"
   }
 },

@@ -32,8 +32,13 @@ class CPTopic(models.Model):
         related_name='unlocks'
     )
 
+    prereqs = models.TextField(blank=True)
+
     mini_level_req = models.PositiveIntegerField(default=1)
     user_level_req = models.PositiveIntegerField(default=1)
+
+    topic_order = models.PositiveIntegerField(default=1)
+    conceptual_topic = models.BooleanField(default=False)
 
     class Meta:
         verbose_name = 'CP Topic'

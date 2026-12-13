@@ -1,0 +1,306 @@
+<div class="space-y-10">
+    <h1 class="text-emerald-500 text-xl font-semibold italic">
+        Some beginner problems about syntax and input/output for you to try
+        <i class="fa-solid fa-arrow-turn-up text-emerald-600"></i>
+    </h1>
+
+    <div>
+        <span class="text-amber-700 font-bold underline italic text-xl">Starter Templates for Input/Ouput (I/O)</span>
+        <p class="text-amber-600 italic">This is extremely important</p>
+    </div>
+    
+    <div>
+        <h2 class="font-semibold text-amber-600 text-lg">Python - Reading a single test case</h2>
+        <pre><code class="language-py"># NOTE: You can use the normal input() function to read data
+# HOWEVER: For larger input sizes, input() is too slow
+# So, we use the sys module for faster I/O
+
+import sys
+
+def main():
+    data = sys.stdin.read().strip().split()
+    """
+    We use .strip() as safety to remove leading and trailing whitespace
+    We use .split() to turn everything into an array
+
+    For example, for this input data:
+
+    --------------------------------
+    5
+    1 3 4 9
+    --------------------------------
+
+    data would be: ["5", "1", "3", "4", "9"]
+    Why are they all strings?
+        - Because sys returns inputs as strings
+        - If you wanted an integer, you would have to use int()
+
+    
+    Now, to access the data, you simply access the array
+    You will have to keep an index variable to keep track of the current index
+    """
+
+    # index variable
+    idx = 0
+
+    # Reading the first number
+    n = int(data[idx])
+    idx += 1 # increment idx so you can read the next number(s)
+
+    # To read an array, you have to string slice
+    arr = list(map(int, data[idx : idx+n]))
+    """
+    Note on map():
+        - In simple terms, it iterates through an array and applies a change
+        - Here, the change is 'int', so we making every value an int
+
+    It is essentially the same as doing:
+
+    --------------------------
+    a = data[idx : idx+n]
+
+    for i in range(len(a)):
+        a[i] = int(a[i])
+    --------------------------
+
+    HOWEVER: map() isn't a list; it is actually a lazy iterator
+    Basically, you have to convert it into a list before you can use it
+    """
+
+
+    """
+    After you've read all your data, 
+    you will do the logic that the problem needs.
+    """
+
+    # Logic here....
+
+    """
+    Typically, you will print() your answer.
+    Sometimes, you print it in the middle of your logic.
+    Most times, you print your answer at the end.
+    """
+    
+    # ans is not defined; just here for reference
+    print(ans) 
+
+if __name__ == "__main__":
+    main()</code></pre>
+    </div>
+
+    <div>
+        <h2 class="font-semibold text-amber-600 text-lg">Python - Reading multiple test cases</h2>
+        <pre><code class="language-py">import sys
+
+def main():
+    data = sys.stdin.read().strip().split()
+    
+    """
+    In some problems, you are asked to print an ouput for T test cases.
+
+    Basically, you are still using the single output template,
+    but you have to do it T times.
+
+
+    For this example, let's use this test case:
+
+    -------------------------
+    6
+
+    4
+    1 5 2 3
+
+    8
+    5 0 10 2 5 8 11 4
+
+    2
+    5 17
+
+    1
+    3
+
+    3
+    2 8 13
+
+    5
+    8 3 2 5 1
+    -------------------------
+
+    Note that the data is spaced out so you can see it better.
+
+    In actual problems, there aren't going to be any spaces
+    between each test case
+    """
+
+    # index variable
+    idx = 0
+
+    # the number of test cases
+    t = int(data[idx])
+    idx += 1 # remember to increment idx to read more data
+
+    # iterate T times for T test cases 
+    for _ in range(t):
+        n = int(data[idx])
+        idx += 1
+
+        # read array with list slicing
+        arr = list(map(int, data[idx : idx+n]))
+        idx += n # because we read n values
+
+
+        # Logic goes here ...
+
+
+        # ans is not defined; just here for reference
+        print(ans) 
+        
+
+if __name__ == "__main__":
+    main()</code></pre>
+    </div>
+
+    <div>
+        <h2 class="font-semibold text-amber-600 text-lg">C++ - Reading a single test case</h2>
+        <pre><code class="language-cpp">/*
+    The bits/stdc++.h header includes almost the entire Standard Template Library (STL)
+
+    We just use this for speed, so we don't have to type all the headers out.
+    Of course, you can manually include the headers if you want to.
+*/ 
+#include &lt;bits/stdc++.h&gt;
+using namespace std; // so we don't have to write std:: everywhere
+
+int main() {
+    // these two lines are for faster I/O for big test cases
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    /*
+        For this example, let's use this test case:
+        
+        ------------------------
+            5
+            5 1 9 8 2
+        ------------------------
+    */
+
+    int n;
+    cin >> n;
+
+    vector&lt;int&gt; v(n); // define size n...
+
+    for (int x=0; x < n; ++x){
+        cin >> v[x]; // ... now you can directly cin v[x]
+    }
+
+
+    // Logic here...
+
+
+    // Note: ans is not defined; just here for reference
+    cout << ans << '\n'; // always use \n instead of endl for faster ouput
+    
+    return 0;
+}
+</code></pre>
+    </div>
+
+    <div>
+        <h2 class="font-semibold text-amber-600 text-lg">C++ - Reading multiple test cases</h2>
+        <pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+// NOTE: Look at the main() function first before looking here
+void solve(){
+    // Exactly the same template as for single testcase outputs
+    int n;
+    cin >> n;
+
+    vector&lt;int&gt; v(n);
+
+    for (int x=0; x < n; ++x){
+        cin >> v[x];
+    }
+
+
+    // Logic here...
+
+
+    // Note: ans is not defined; just here for reference
+    cout << ans << '\n'; 
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    /*
+        In some problems, you are asked to output for T test cases.
+
+        Basically, you are still using the single output template,
+        but you have to do it T times.
+
+        For this example, let's use this test case:
+
+        -------------------------
+            6
+
+            4
+            1 5 2 3
+
+            8
+            5 0 10 2 5 8 11 4
+
+            2
+            5 17
+
+            1
+            3
+
+            3
+            2 8 13
+
+            5
+            8 3 2 5 1
+        -------------------------
+
+        Note that the data is spaced out so you can see it better.
+
+        In actual problems, there aren't going to be any spaces
+        between each test case
+    */
+
+    int t; // number of test cases
+    cin >> t;
+    
+    // works just like a for-loop, but faster to write
+    while (t--){
+        solve();
+    }
+
+    /*
+        Why use a solve() function?
+            - We don't need to, but it is cleaner
+            - We could just put the entire logic within this while loop
+
+
+        Using a separate solve() function not only makes your code
+        easier to read, but it also makes debugging a bit easier.
+
+        Additionally, variables declared in solve() are automatically
+        destroyed at the end of each test case, which is nice.
+
+        Also, it is much easier to early return using a solve()
+        function (if you find your answer mid-test case), since you 
+        just have to do return;
+
+            - in the main() function, you would have to have nested
+              break statements or goto labels, which gets messy 
+    */
+
+    return 0;
+}
+</code></pre>
+    </div>
+</div>

@@ -54,6 +54,13 @@ def skill_tree(request):
                 defaults={'status': 'UNLOCKED'}
             )
 
+        else:
+            UserTopic.objects.update_or_create(
+                user=request.user,
+                topic=topic,
+                defaults={'status': 'LOCKED'}
+            )
+
 
     context = {
         'level': level,

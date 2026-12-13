@@ -104,10 +104,7 @@
     "user_level_req": 0,
     "topic_order": 3,
     "conceptual_topic": false,
-    "requirements": [
-      8,
-      9
-    ]
+    "requirements": []
   }
 },
 {
